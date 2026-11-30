@@ -2,8 +2,8 @@
 
 English: [cloud-driver-edentext-vue-migration.md](cloud-driver-edentext-vue-migration.md)
 
-**状态：** EdenText Vue 分支和包侧桥接已实现，并同步到上游 `v0.15.0`。原生应用与 Vue 构建、完整单元测试、包集成检查和本地浏览器验证均通过。Cloud Driver 集成已在工作区落地；使用真实云盘账号的端到端检查仍待完成。
-**更新日期：** 2026-11-27
+**状态：** EdenText Vue 分支和包侧桥接已实现，并同步到上游 `v0.16.0`。原生应用与 Vue 构建、完整单元测试、包集成检查和本地浏览器验证均通过。Cloud Driver 集成已在工作区落地；使用真实云盘账号的端到端检查仍待完成。
+**更新日期：** 2026-11-30
 
 ## 分支结构
 
@@ -11,8 +11,8 @@ Fork 中保留现有的 `main`、`main-new` 和 `foryly`。新增两条分支用
 
 | 分支 | 用途 | 当前状态 |
 |---|---|---|
-| `upstream-main` | `stffnb/edentext:main` 的纯镜像，不包含自有提交 | 当前指向 `204a53bd`，已推送到 fork |
-| `vue-component` | 独立维护 Vue 宿主和包功能 | 基于 `upstream/main` 的 `204a53bd`；后续维护提交后领先 15 个提交、落后 0 个 |
+| `upstream-main` | `stffnb/edentext:main` 的纯镜像，不包含自有提交 | 当前指向 `6b0f8549`（`v0.16.0`），已推送到 fork |
+| `vue-component` | 独立维护 Vue 宿主和包功能 | 基于 `upstream/main` 的 `6b0f8549`；本次维护记录后领先 16 个提交、落后 0 个 |
 
 Vue 改动按顺序移植自 `e0ad1d0f` 和 `02d647d3`，并针对最新上游实现进行了适配。没有把旧分支整体合并进来。旧的 `main`、`main-new` 和 `foryly` 引用仍保留作历史参考。
 
@@ -169,6 +169,14 @@ Cloud Driver 验证结果：
 - 冷缓存生产版 Vue 真实 DOCX 检查：首页传输 129,387 bytes，DOMContentLoaded 35 ms、load 事件 37 ms，且未预加载编辑器应用分块。文档在 1,236 ms 就绪，共 1,016 个字符、3 页。首页、导入和重开共观测到 35 个同源资源条目，传输 4,055,822 bytes，包括 6 个字体、懒加载编辑器/DOCX 模块和英文词典；所有响应均成功。Ctrl+S 导出的 DOCX 在 844 ms 后重开，编辑标记仍保留。未观察到 CSP 违规、浏览器错误、失败请求或文档级存储键；UI 偏好仍按设计写入 localStorage。
 - `edentext-vue@0.1.3` 尚未发布；公共版本 `0.1.2` 保持不变。此前生成的 `0.1.3` tarball 已过期，未经重新构建不得发布。生产构建仍会提示大体积分块。
 - 运行时资源 base URL 和 i18n 目标为模块级单例。当前验证覆盖常规单编辑器 Cloud Driver 对话框；多个 Vue 编辑器同时挂载仍需单独验证。
+
+### 2026-11-30 上游同步记录
+
+- 拉取上游新增的 13 个提交至 `6b0f8549`（`v0.16.0`），并将本地 `upstream-main` 镜像快进到该提交。原有 15 个 Vue 提交全部 rebase；加入本维护记录后，`vue-component` 领先 16 个提交、落后 0 个。
+- 根目录 `package.json` 与 `package-lock.json` 现在均为 `0.16.0`。独立版本管理的 `edentext-vue` 包仍为 `0.1.3`，尚未发布。
+- 解决包配置和锁文件冲突时保留上游依赖版本，同时加入 Vue 构建工具。已按原始补丁字节完整恢复工作区改动；现有分支、stash 和未跟踪工作均未改动。
+- 验证通过：`npm run check`、`npm run check:lib`、demo 类型检查、`npm test`（189 个文件通过、6 个跳过；2,643 项通过、32 项跳过、4 项 todo）、`npm run test:npm` 和 `npm run build:demo:vue`。
+- 基于 `v0.16.0` 源码重新生成 `edentext-vue-0.1.3.tgz`，安装到临时 Vite 8.3.8 项目并在 Chromium 中打开生产构建。Vue 宿主、原生编辑器和懒加载应用分块均正常加载，无浏览器错误或失败请求。
 
 ## 授权事项
 

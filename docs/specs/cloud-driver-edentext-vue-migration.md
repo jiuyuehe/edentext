@@ -2,8 +2,8 @@
 
 中文版：[cloud-driver-edentext-vue-migration.zh-CN.md](cloud-driver-edentext-vue-migration.zh-CN.md)
 
-**Status:** The EdenText Vue branch and package bridge are implemented and synchronized to upstream `v0.15.0`. Native and Vue builds, the full unit suite, package integration checks, and local browser validation pass. Cloud Driver integration is implemented in the working tree; authenticated cloud end-to-end checks remain pending.
-**Updated:** 2026-11-27
+**Status:** The EdenText Vue branch and package bridge are implemented and synchronized to upstream `v0.16.0`. Native and Vue builds, the full unit suite, package integration checks, and local browser validation pass. Cloud Driver integration is implemented in the working tree; authenticated cloud end-to-end checks remain pending.
+**Updated:** 2026-11-30
 
 ## Branch layout
 
@@ -11,8 +11,8 @@ The fork keeps the existing `main`, `main-new` and `foryly` branches unchanged. 
 
 | Branch | Purpose | Current state |
 |---|---|---|
-| `upstream-main` | Exact mirror of `stffnb/edentext:main`; no local commits | At `204a53bd`, pushed to the fork |
-| `vue-component` | Vue host and package changes maintained separately from upstream | Based on `upstream/main` at `204a53bd`; 15 commits ahead, 0 behind after the follow-up maintenance commit |
+| `upstream-main` | Exact mirror of `stffnb/edentext:main`; no local commits | At `6b0f8549` (`v0.16.0`), pushed to the fork |
+| `vue-component` | Vue host and package changes maintained separately from upstream | Based on `upstream/main` at `6b0f8549`; 16 commits ahead, 0 behind after this maintenance record |
 
 The Vue changes were ported in order from `e0ad1d0f` and `02d647d3`, then reconciled against the latest upstream implementation. Old branch work was not merged wholesale. The old `main`, `main-new` and `foryly` refs remain available as historical references.
 
@@ -169,6 +169,14 @@ Still required:
 - Cold-cache production Vue check with a real DOCX: the landing page transferred 129,387 bytes, DOMContentLoaded was 35 ms, and the load event was 37 ms; no editor application chunk was preloaded. The document was ready in 1,236 ms with 1,016 characters across 3 pages. Across landing, import, and reopen, 35 same-origin resource entries transferred 4,055,822 bytes, including six fonts, lazy editor/DOCX modules, and the English dictionary; every observed response succeeded. Ctrl+S exported a DOCX that reopened in 844 ms with the edit marker intact. There were no CSP violations, browser errors, failed requests, or document-level storage keys; UI preferences still use localStorage by design.
 - The `edentext-vue@0.1.3` package remains unpublished; public `0.1.2` is unchanged. The stale earlier `0.1.3` tarball must not be published without rebuilding. Production builds still report large-chunk warnings.
 - Runtime asset-base URL and i18n target are module singletons. Validation covers the normal single-editor Cloud Driver dialog; multiple simultaneously mounted Vue editors still need separate verification.
+
+### Upstream sync on 2026-11-30
+
+- Fetched 13 new upstream commits through `6b0f8549` (`v0.16.0`) and fast-forwarded the local `upstream-main` mirror. Rebased all 15 existing Vue commits; this maintenance record leaves `vue-component` 16 commits ahead and 0 behind.
+- The root `package.json` and `package-lock.json` now both report `0.16.0`. The independently versioned `edentext-vue` package remains `0.1.3` and unpublished.
+- Resolved package and lockfile conflicts by retaining upstream dependency versions while adding the Vue build tooling. Restored the tracked working-tree patch byte-for-byte; existing branches, stashes, and untracked work remain untouched.
+- Verification passed: `npm run check`, `npm run check:lib`, demo typecheck, `npm test` (189 files passed, 6 skipped; 2,643 passed, 32 skipped, 4 todo), `npm run test:npm`, and `npm run build:demo:vue`.
+- Rebuilt `edentext-vue-0.1.3.tgz` from the `v0.16.0` source, installed it into a temporary Vite 8.3.8 project, and opened the production build in Chromium. The Vue host, native editor, and lazy application chunk loaded without browser errors or failed requests.
 
 ## License gate
 
