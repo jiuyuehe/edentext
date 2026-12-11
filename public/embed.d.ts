@@ -63,6 +63,8 @@ export interface EdenTextSettings {
   user?: string;
   /** A UI language code, e.g. 'en' or 'de'. */
   locale?: string;
+  /** The default document language, e.g. 'en' or 'zh-CN'. A file's own language takes precedence. */
+  documentLanguage?: string;
   theme?: 'light' | 'dark' | 'allBlack' | 'auto';
   chrome?: 'ribbon' | 'modern';
   /** The host's file name for the document; not an edit. */

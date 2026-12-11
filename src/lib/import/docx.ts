@@ -601,7 +601,7 @@ function parseRels(bytes: Uint8Array | undefined): Map<string, RelInfo> {
 function documentLanguage(run: RunProps, body: Element, warnings: Set<string>): { language: DocumentLanguage | null; main: string | null; other: string | null } {
   const text = body.textContent ?? '';
   const { main, other } = mainOfSlots({ west: run.lang ?? null, asian: run.langEastAsia ?? null, complex: run.langBidi ?? null },
-    dominantScript(text), COMPLEX_SCRIPT_RE.test(text) && !ASIAN_SCRIPT_RE.test(text));
+    dominantScript(text), COMPLEX_SCRIPT_RE.test(text) && !ASIAN_SCRIPT_RE.test(text), text);
   if (!main) return { language: null, main, other };
   const [language, country] = main.split('-');
   const code = languageFromOdf(language, country);

@@ -86,7 +86,7 @@
   import { startBridge, notify, type EmbedSettings, type ExportFormat } from './lib/embed/bridge';
   import { printMarkup } from './lib/storage/printMarkup.svelte';
   import { commentsInPane, changesInPane, markupAttrs, markupView, setShowChanges, setShowComments, showComments } from './lib/storage/markup.svelte';
-  import { defaultDocumentLanguage, isAsianTag, loadDocumentLanguage, numberingScripts, loadDocumentLanguageOther, pickDocumentLanguage, saveDocumentLanguage, saveDocumentLanguageOther, odfFromLanguage, tagForLanguage, westernCode, spellAltCode, type DocumentLanguage } from './lib/storage/documentLanguage';
+  import { defaultDocumentLanguage, findLanguage, isAsianTag, loadDocumentLanguage, numberingScripts, loadDocumentLanguageOther, NO_LANGUAGE, pickDocumentLanguage, saveDocumentLanguage, saveDocumentLanguageOther, odfFromLanguage, tagForLanguage, westernCode, spellAltCode, type DocumentLanguage } from './lib/storage/documentLanguage';
   import { setTableLanguage } from './lib/storage/tableOptions.svelte';
   import { spellController } from './lib/spell/controller';
   import { hostGrammarChanged, setGrammarLanguage } from './lib/spell/grammar.svelte';
@@ -383,6 +383,8 @@
   // below persists it and switches the shared spell controller (loads the dict).
   let documentLanguage: DocumentLanguage = $state(loadDocumentLanguage());
   let documentLanguageOther: string | null = $state(loadDocumentLanguageOther());
+  // A host's default applies to New and to files that carry no language of their own.
+  let hostDocumentLanguage: DocumentLanguage | null = null;
   // Worked out only while the word count panel is open: it reads every paragraph.
   let readRows = $derived.by(() => (tick >= 0 && editor && wordCountOpen ? readabilityRows(editor.state.doc, documentLanguage) : []));
   function setDocumentLanguage(code: DocumentLanguage) {
@@ -1208,7 +1210,7 @@
     headerEvenDoc = null;
     footerEvenDoc = null;
     resetLayout();
-    documentLanguage = defaultDocumentLanguage();
+    documentLanguage = hostDocumentLanguage ?? defaultDocumentLanguage();
     documentLanguageOther = null;
     extraHfSections = [];
     documentName = '';
@@ -2401,6 +2403,10 @@
   function configureEmbed(s: EmbedSettings): void {
     if (typeof s.user === 'string') setUserName(s.user, false);
     if (typeof s.locale === 'string' && isLocale(s.locale)) setLocale(s.locale, false);
+    if (typeof s.documentLanguage === 'string' && (s.documentLanguage === NO_LANGUAGE || findLanguage(s.documentLanguage))) {
+      hostDocumentLanguage = s.documentLanguage;
+      setDocumentLanguage(s.documentLanguage);
+    }
     if (s.theme === 'light' || s.theme === 'dark' || s.theme === 'allBlack' || s.theme === 'auto') selectTheme(s.theme, false);
     if (s.chrome === 'ribbon' || s.chrome === 'modern') chromeMode = hostChrome = s.chrome;
     if (typeof s.accent === 'string') {

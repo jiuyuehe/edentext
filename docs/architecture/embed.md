@@ -33,7 +33,7 @@ name and meaning. A change that breaks this raises the protocol number in `ready
 
 | Host → editor | Fields | Reply (`response`, same `id`) |
 |---|---|---|
-| `init` | `user?`, `locale?`, `theme?`, `chrome?`, `name?`, `accent?`, `ai?`, `dictation?`, `grammar?`, `templates?` | `ok` |
+| `init` | `user?`, `locale?`, `documentLanguage?`, `theme?`, `chrome?`, `name?`, `accent?`, `ai?`, `dictation?`, `grammar?`, `templates?` | `ok` |
 | `configure` | the same, at any later time | `ok` |
 | `load` | `bytes` (ArrayBuffer), `name` | `ok: false` if the reader backed out (password) |
 | `new` | `name?` | `ok` |
@@ -105,6 +105,7 @@ gets them without further setup.
 | `url` | the EdenText instance (constructor only); by default the one serving `embed.js`, `/edentext/` in `@edentext/embed` |
 | `user` | the name on comments and recorded changes |
 | `locale` | a UI language: `en`, `de`, `es`, `fr`, `it`, `pt`, `el`, `ru`, `uk`, `pl`, `id`, `ar`, `ja`, `ko`, `zh-Hans` or `zh-Hant` |
+| `documentLanguage` | the default language of a new document, e.g. `en` or `zh-CN`; a loaded file's own language takes precedence |
 | `theme` | `light`, `dark`, `allBlack` or `auto` (follows the system) |
 | `chrome` | `ribbon` or `modern` (the floating toolbar) |
 | `name` | the host's file name, shown in the title field |

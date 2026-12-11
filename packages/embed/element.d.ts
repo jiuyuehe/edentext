@@ -3,7 +3,7 @@
 import type { EdenTextEvents, EdenTextFrame, EdenTextSettings } from './index.js';
 
 /**
- * `<eden-text url="/edentext/" user="Jane Doe" locale="de" ai="false">`. Attributes are
+ * `<eden-text url="/edentext/" user="Jane Doe" locale="de" document-language="zh-CN" ai="false">`. Attributes are
  * the options (`ai="false"` hides the assistant); a changed attribute is sent as `configure`.
  */
 export class EdenTextElement extends HTMLElement {

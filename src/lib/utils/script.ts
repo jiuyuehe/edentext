@@ -27,3 +27,11 @@ export function dominantScript(text: string): 'asian' | 'complex' | null {
   const complex = text.match(new RegExp(COMPLEX_SCRIPT_RE.source, 'g'))?.length ?? 0;
   return complex > (text.match(/\p{sc=Latin}/gu)?.length ?? 0) ? 'complex' : null;
 }
+
+// Recover an Asian language when a file omits its language tag.
+export function inferAsianLanguage(text: string): string {
+  if (/\p{sc=Hangul}/u.test(text)) return 'ko-KR';
+  if (/[\p{sc=Hiragana}\p{sc=Katakana}]/u.test(text)) return 'ja-JP';
+  if (/\p{sc=Bopomofo}/u.test(text)) return 'zh-TW';
+  return 'zh-CN';
+}

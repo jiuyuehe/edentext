@@ -4,10 +4,11 @@
 import { EdenTextFrame } from './index.js';
 
 // templates takes an object, so it goes through configure().
-const SETTINGS = ['user', 'locale', 'theme', 'chrome', 'name', 'accent', 'ai', 'dictation'];
+const SETTINGS = ['user', 'locale', 'document-language', 'theme', 'chrome', 'name', 'accent', 'ai', 'dictation'];
 const EVENTS = ['dirty', 'saveRequest', 'warning', 'template'];
 
 const value = (name, raw) => (name === 'ai' || name === 'dictation' ? raw !== 'false' : raw);
+const setting = (name) => name === 'document-language' ? 'documentLanguage' : name;
 
 // Module evaluation must not fail where there is no DOM (server-side rendering).
 const Base = globalThis.HTMLElement ?? class {};
@@ -20,7 +21,7 @@ export class EdenTextElement extends Base {
     if (this.#frame) return;
     if (!this.style.display) this.style.display = 'block';
     const settings = {};
-    for (const name of SETTINGS) if (this.hasAttribute(name)) settings[name] = value(name, this.getAttribute(name));
+    for (const name of SETTINGS) if (this.hasAttribute(name)) settings[setting(name)] = value(name, this.getAttribute(name));
     const frame = new EdenTextFrame(this, { url: this.getAttribute('url') ?? undefined, ...settings });
     this.#frame = frame;
     for (const type of EVENTS) frame.on(type, (m) => this.dispatchEvent(new CustomEvent(type, { detail: m })));
@@ -40,7 +41,7 @@ export class EdenTextElement extends Base {
   attributeChangedCallback(name, old, raw) {
     const frame = this.#frame;
     if (!frame || old === raw) return;
-    frame.ready.then(() => frame.configure({ [name]: raw === null ? undefined : value(name, raw) }), () => {});
+    frame.ready.then(() => frame.configure({ [setting(name)]: raw === null ? undefined : value(name, raw) }), () => {});
   }
 
   #need() {

@@ -498,7 +498,7 @@ export class StyleResolver {
     if (!this.docLangs) {
       const langs = langTagsOfProps(this.merged('paragraph', 'Standard').text);
       const text = this.contentDoc.getElementsByTagNameNS(NS.office, 'text')[0]?.textContent ?? '';
-      this.docLangs = { ...mainOfSlots(langs, dominantScript(text), COMPLEX_SCRIPT_RE.test(text) && !ASIAN_SCRIPT_RE.test(text)), ...langs };
+      this.docLangs = { ...mainOfSlots(langs, dominantScript(text), COMPLEX_SCRIPT_RE.test(text) && !ASIAN_SCRIPT_RE.test(text), text), ...langs };
     }
     return this.docLangs;
   }

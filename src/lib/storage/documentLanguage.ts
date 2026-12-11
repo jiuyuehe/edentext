@@ -3,6 +3,7 @@
 // 'none' disables checking.
 
 import { resolveBrowserLocale } from '../i18n/config';
+import { inferAsianLanguage } from '../utils/script';
 import { docKey, docStore } from './docScope';
 
 export const NO_LANGUAGE = 'none';
@@ -152,9 +153,14 @@ export function mainOfSlots(
   langs: { west: string | null; asian: string | null; complex: string | null },
   script: 'asian' | 'complex' | null,
   hasComplexText = script === 'complex',
+  text = '',
 ): { main: string | null; other: string | null } {
   const { west, asian, complex } = langs;
-  if (asian && (script === 'asian' || (!west && !complex))) return { main: asian, other: west };
+  if (script === 'asian') {
+    const main = asianLang(asian) ?? asianLang(west) ?? (text ? inferAsianLanguage(text) : null);
+    if (main) return { main, other: westLang(west) ?? westLang(asian) };
+  }
+  if (asian && !west && !complex) return { main: asian, other: west };
   if (complex && (script === 'complex' || !west)) return { main: complex, other: west ?? asian };
   return { main: west, other: (hasComplexText && complex) || asian };
 }

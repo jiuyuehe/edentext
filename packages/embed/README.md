@@ -22,15 +22,21 @@ ed.on('saveRequest', async () => {
 ```
 
 The container needs a height. `url` points at the editor, `/edentext/` by default; the
-other options are `user`, `locale`, `theme`, `chrome`, `name`, `accent` and `ai`
+other options are `user`, `locale`, `documentLanguage`, `theme`, `chrome`, `name`,
+`accent` and `ai`
 (`false` keeps document text away from AI providers). The full protocol is in
 [docs/architecture/embed.md](https://github.com/stffnb/edentext/blob/main/docs/architecture/embed.md).
+
+The `vue-component` fork also accepts `documentLanguage` as the default language for
+new documents. Its custom element maps the `document-language` attribute to that option.
+This extension requires serving the editor app built from the fork branch; the upstream
+`@edentext/app` package does not include it.
 
 ## Custom element (Vue, Svelte, Angular, plain HTML)
 
 ```html
 <script type="module">import '@edentext/embed/element';</script>
-<eden-text user="Jane Doe" ai="false" style="height: 80vh"></eden-text>
+<eden-text user="Jane Doe" document-language="zh-CN" ai="false" style="height: 80vh"></eden-text>
 ```
 
 Methods (`load`, `export`, `markSaved`, …) are on the element; `dirty`, `saveRequest`,

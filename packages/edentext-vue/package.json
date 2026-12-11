@@ -1,0 +1,29 @@
+{
+  "name": "edentext-vue",
+  "version": "0.2.0",
+  "description": "A small Vue 3 host component for the EdenText embedded editor.",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "style.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./style.css": "./style.css",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@edentext/embed": "^0.16.0"
+  },
+  "peerDependencies": {
+    "vue": ">=3.4.0 <4"
+  },
+  "sideEffects": ["./style.css"]
+}

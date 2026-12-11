@@ -10,6 +10,7 @@ export type ExportFormat = 'odt' | 'docx' | 'pdf';
 export interface EmbedSettings {
   user?: string;
   locale?: string;
+  documentLanguage?: string;
   theme?: string;
   chrome?: string;
   name?: string;
